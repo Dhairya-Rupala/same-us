@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noimageindex">
+<meta name="theme-color" content="#1d3a55">
+<title>For Hensi</title>
+<meta property="og:title" content="For Hensi">
+<meta property="og:description" content="Open it when you have a quiet minute.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌼</text></svg>">
+<link rel="preload" href="fonts/kalam-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-scene="0">
+<button class="back" id="back" hidden>Back</button>
+<main>
+
+<section class="scene envelope-scene" aria-label="Envelope">
+  <button class="envelope" id="envelope" aria-label="Open the envelope">
+    <span class="env-back"></span>
+    <span class="env-card"></span>
+    <span class="env-front"><span class="env-name">Hensi</span></span>
+    <span class="env-flap"></span>
+    <span class="env-seal" data-daisy></span>
+  </button>
+  <p class="hint">Tap the daisy to open</p>
+</section>
+
+<section class="scene letter-scene" aria-label="Letter" hidden>
+  <div class="card" id="card">
+    <div class="card-inside">
+      <h1>I’m sorry, Hensi.</h1>
+      <p>I said words I should never have said to you. There is no excuse for them, and you didn’t deserve a single one.</p>
+      <p>You needed me to be there for you, and I couldn’t. I should have been stronger than that moment.</p>
+      <p>I will be. For you, and for us. I will always be there for you.</p>
+      <p class="sign">Dhairya</p>
+    </div>
+    <button class="card-cover" id="cover" aria-label="Open the card">
+      <span data-daisy></span>
+      <span class="cover-text">I have something to say</span>
+      <span class="cover-hint">Tap to open</span>
+    </button>
+  </div>
+  <button class="go" data-next id="afterLetter" disabled>There’s more</button>
+</section>
+
+<section class="scene fog-scene" aria-label="Clear the photo" hidden>
+  <h2 id="fogTitle">My words put this between us</h2>
+  <div class="fog" id="fog">
+    <img src="img/hug.jpg" alt="Dhairya and Hensi holding each other beside a lake" draggable="false">
+    <svg viewBox="0 0 300 400" preserveAspectRatio="none" aria-hidden="true">
+      <path pathLength="1" d="M-10 70C90 10 40 190 150 110S230 20 310 130"/>
+      <path pathLength="1" d="M-10 210C60 120 120 300 170 190S260 130 310 250"/>
+      <path pathLength="1" d="M-10 330C80 230 90 410 190 310S250 280 310 370"/>
+      <path pathLength="1" d="M40 -10C10 130 190 150 110 260S200 330 170 410"/>
+      <path pathLength="1" d="M250 -10C160 90 300 170 210 250S270 350 240 410"/>
+    </svg>
+  </div>
+  <p class="say" id="fogSay" aria-live="polite">Clearing it is my job, not yours. Just hold on to me.</p>
+  <div class="swap">
+    <button class="hold" id="hold"><i></i><span>Press and hold</span></button>
+    <button class="go" data-next id="afterFog" hidden>Pick a daisy with me</button>
+  </div>
+</section>
+
+<section class="scene daisy-scene" aria-label="Promises" hidden>
+  <h2>I took out every “loves me not”</h2>
+  <svg id="flower" class="flower" viewBox="-210 -205 420 520" role="group" aria-label="Daisy with seven petals"></svg>
+  <p class="say promise" id="promise" aria-live="polite">Pull the petals. Each one is a promise.</p>
+  <button class="go" data-next id="afterDaisy">Look back at us</button>
+</section>
+
+<section class="scene photos-scene" aria-label="Happy moments" hidden>
+  <h2>Remember these two?</h2>
+  <div class="stack" id="stack" tabindex="0" role="group" aria-label="Photos. Swipe, or use the arrow keys."></div>
+  <p class="say" id="caption" aria-live="polite"></p>
+  <div class="row">
+    <button class="go quiet" id="nextPhoto">Next photo</button>
+    <button class="go" data-next>One last thing</button>
+  </div>
+</section>
+
+<section class="scene ask-scene" aria-label="Your answer" hidden>
+  <div class="ask" id="ask">
+    <span class="ask-daisy" data-daisy></span>
+    <h2>Can I make it up to you?</h2>
+    <p class="say">Whatever you feel right now is okay.</p>
+    <div class="col">
+      <button class="go" id="yes">Come here, hug me</button>
+      <button class="go quiet" id="time">I need some time</button>
+    </div>
+  </div>
+  <div class="answer" id="answer" hidden tabindex="-1">
+    <img id="ansImg" src="img/close.jpg" alt="Dhairya and Hensi laughing with their foreheads together">
+    <h2 id="ansTitle"></h2>
+    <p class="say" id="ansText"></p>
+    <a class="go" id="send" target="_blank" rel="noopener">Tell me on WhatsApp</a>
+    <button class="plain" id="change">Change my answer</button>
+  </div>
+</section>
+</main>
+<div id="petals" aria-hidden="true"></div>
+<noscript><p style="padding:2rem">I’m sorry, Hensi. Please turn on JavaScript to open this card.</p></noscript>
+<script src="script.js"></script>
+</body>
+</html>
