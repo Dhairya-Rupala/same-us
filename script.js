@@ -1,10 +1,10 @@
 /* ---- Edit these ---- */
 const PROMISES = [
   "I’ll be there for you. Always.",
-  "When I’m angry, I’ll stop before I speak.",
+  "When I’m angry, hold me, and I’ll stop before I speak.",
   "I’ll listen to all of it before I answer.",
   "I’ll be stronger, for you and for us.",
-  "When I’m wrong, I’ll say it first.",
+  "When I’m wrong, let’s talk it out in a healthy way.",
   "I’ll be careful with my words, because you’re the one who hears them.",
   "I’ll choose you on the hard days too.",
 ];
