@@ -35,9 +35,48 @@ const PETAL = "M0-42C-46-78-44-176 0-190C44-176 46-78 0-42Z";
 
 document.querySelectorAll("[data-daisy]").forEach((el) => {
   const petals = Array.from({ length: 11 }, (_, i) =>
-    `<path transform="rotate(${(i * 360) / 11}) scale(.62 1)" d="${PETAL}" fill="#fff" stroke="#a9cbdb" stroke-width="3"/>`).join("");
+    `<path transform="rotate(${(i * 360) / 11}) scale(.62 1)" d="${PETAL}" fill="#fff" stroke="#f0aec2" stroke-width="3"/>`).join("");
   el.innerHTML = `<svg viewBox="-195 -195 390 390" aria-hidden="true">${petals}<circle r="56" fill="#f3b52f"/></svg>`;
 });
+
+/* hearts in the background */
+const HEART = "M16 29C5 20 1 14 1 9a7.5 7.5 0 0 1 15-2 7.5 7.5 0 0 1 15 2c0 5-4 11-15 20Z";
+$("#hearts").innerHTML = Array.from({ length: 16 }, (_, i) => {
+  const r = Math.random, t = 14 + r() * 14;
+  return `<svg viewBox="0 0 32 30" style="--l:${(i * 6.3 + r() * 4).toFixed(1)}%;--s:${14 + r() * 38}px;--o:${(0.2 + r() * 0.3).toFixed(2)};--t:${t}s;--d:${-r() * t}s;--x:${r() * 80 - 40}px;--r:${r() * 60 - 30}deg"><path d="${HEART}"/></svg>`;
+}).join("");
+
+/* confetti: paper and hearts, thrown from both bottom corners */
+const cv = $("#confetti"), cx = cv.getContext("2d"), heart = new Path2D(HEART);
+const COLORS = ["#b8185a", "#ff5c8a", "#ffb3c7", "#ffffff", "#f3b52f", "#e0364f"];
+let bits = [], raf = 0;
+function confetti(n = 130) {
+  if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  const d = Math.min(devicePixelRatio || 1, 2), W = innerWidth, H = innerHeight, r = Math.random;
+  cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0);
+  for (let i = 0; i < n; i++) {
+    const side = i % 2 ? 1 : -1;
+    bits.push({ x: side < 0 ? -10 : W + 10, y: H * 0.85, vx: -side * (0.15 + r() * 0.85) * W * 0.95, vy: -(0.7 + r() * 0.75) * H,
+      a: r() * 6, va: r() * 10 - 5, s: 0.35 + r() * 0.45, c: COLORS[i % COLORS.length], h: r() < 0.4, f: r() * 6 });
+  }
+  cancelAnimationFrame(raf);
+  let prev = performance.now();
+  const step = (t) => {
+    const dt = Math.max(0, Math.min((t - prev) / 1000, 0.04)); prev = t;
+    cx.clearRect(0, 0, W, H);
+    bits = bits.filter((b) => b.y < H + 40);
+    for (const b of bits) {
+      b.vx *= 1 - 1.1 * dt; b.vy = Math.min(b.vy + H * 0.95 * dt, H * 0.32);
+      b.x += b.vx * dt; b.y += b.vy * dt; b.a += b.va * dt; b.f += 7 * dt;
+      cx.save(); cx.translate(b.x, b.y); cx.rotate(b.a); cx.fillStyle = b.c;
+      if (b.h) { cx.scale(b.s, b.s); cx.translate(-16, -15); cx.fill(heart); }
+      else { cx.scale(1, Math.cos(b.f)); cx.fillRect(-4, -7, 8, 14); }
+      cx.restore();
+    }
+    if (bits.length) raf = requestAnimationFrame(step);
+  };
+  raf = requestAnimationFrame(step);
+}
 
 /* moving between scenes */
 let at = 0, moving = false;
@@ -87,6 +126,7 @@ function tick(t) {
   $("#fogSay").textContent = "This is what I should have protected. I won’t forget it again.";
   hold.hidden = true;
   $("#afterFog").hidden = false;
+  confetti();
 }
 const press = () => { if (holding || p >= 1) return; holding = true; last = performance.now(); requestAnimationFrame(tick); };
 const release = () => { holding = false; if (p > 0 && p < 1) $("#fogSay").textContent = "I’m still here. Hold on a little longer."; };
@@ -126,6 +166,7 @@ function pull(petal) {
   if (pulled === PROMISES.length) regrow = setTimeout(() => {
     flower.querySelectorAll(".petal").forEach((x) => { x.classList.remove("gone"); x.setAttribute("tabindex", "0"); });
     pulled = 0;
+    confetti(90);
     say("They grow back. I’ll work until your trust does too.");
   }, 3600);
 }
@@ -198,6 +239,7 @@ function answer(hug) {
 }
 $("#yes").addEventListener("click", () => {
   answer(true);
+  confetti(180);
   $("#petals").innerHTML = Array.from({ length: 34 }, () => {
     const r = Math.random;
     return `<i style="left:${r() * 100}%;--t:${4 + r() * 4}s;--d:${r() * 2.5}s;--x:${r() * 160 - 80}px;--r:${r() * 900 - 450}deg"></i>`;

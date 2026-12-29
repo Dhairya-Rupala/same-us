@@ -2,12 +2,12 @@
 @font-face{font-family:Kalam;src:url(fonts/kalam-latin-400-normal.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Kalam;font-weight:700;src:url(fonts/kalam-latin-700-normal.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Kalam;src:url(fonts/kalam-devanagari-400-normal.woff2) format("woff2");font-display:swap;unicode-range:U+0900-097F,U+200C-200D,U+25CC}
-:root{--night:#1d3a55;--pool:#8cc3de;--day:#d5ebf4;--ink:#16293b;--petal:#fff;--yolk:#f3b52f;--rani:#b8185a;--leaf:#44733f;--bg:var(--night);--fg:#fff}
-/* The sky goes from night to morning as she moves through the card */
-body[data-scene="1"]{--bg:#2c5876}
-body[data-scene="2"]{--bg:#3a6f8f}
+:root{--night:#560d2b;--pool:#f8adc2;--day:#fde1e8;--ink:#470b24;--petal:#fff;--yolk:#f3b52f;--rani:#b8185a;--leaf:#44733f;--bg:var(--night);--fg:#fff}
+/* The colour warms from deep wine to soft blush as she moves through the card */
+body[data-scene="1"]{--bg:#82183f}
+body[data-scene="2"]{--bg:#a82d58}
 body[data-scene="3"]{--bg:var(--pool);--fg:var(--ink)}
-body[data-scene="4"]{--bg:#b4d9e9;--fg:var(--ink)}
+body[data-scene="4"]{--bg:#fbc6d4;--fg:var(--ink)}
 body[data-scene="5"]{--bg:var(--day);--fg:var(--ink)}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
@@ -24,6 +24,7 @@ button{border:0;background:none}
 .say{max-width:21rem;min-height:3em;text-wrap:balance}
 .back{position:fixed;z-index:20;top:max(.6rem,env(safe-area-inset-top));left:.6rem;padding:.5rem .8rem;min-height:44px;text-decoration:underline;text-underline-offset:4px}
 .go{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:.55rem 1.5rem .4rem;border-radius:999px;background:var(--rani);color:#fff;font-weight:700;text-decoration:none;transition:transform .15s,opacity .5s}
+body[data-scene="1"] .go,body[data-scene="2"] .go{background:#fff;color:var(--rani)}
 .go:active{transform:scale(.96)}
 .go:disabled{opacity:0;pointer-events:none}
 .go.quiet{background:none;color:var(--fg);box-shadow:inset 0 0 0 2px currentColor}
@@ -57,7 +58,7 @@ button{border:0;background:none}
 .card.opened .card-inside>*{opacity:1}
 .opened .card-inside>:nth-child(1){transition-delay:.8s}.opened .card-inside>:nth-child(2){transition-delay:1.8s}.opened .card-inside>:nth-child(3){transition-delay:3.4s}.opened .card-inside>:nth-child(4){transition-delay:5s}.opened .card-inside>:nth-child(5){transition-delay:6.4s}
 .sign{font-weight:700;font-size:1.5rem;transform:rotate(-3deg);transform-origin:left}
-.card-cover{position:absolute;inset:0;width:100%;background:var(--yolk);color:var(--ink);border-radius:4px 10px 10px 4px;transform-origin:left;transition:transform 1.3s cubic-bezier(.6,.05,.3,1),visibility 0s 1.3s;backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.3rem}
+.card-cover{position:absolute;inset:0;width:100%;background:#ffa3bb;color:var(--ink);border-radius:4px 10px 10px 4px;transform-origin:left;transition:transform 1.3s cubic-bezier(.6,.05,.3,1),visibility 0s 1.3s;backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.3rem}
 .card-cover [data-daisy]{width:46%}
 .cover-text{font:400 1.75rem/1.15 Rozha,serif;max-width:12rem}
 .opened .card-cover{transform:rotateY(-170deg);visibility:hidden}
@@ -66,16 +67,16 @@ button{border:0;background:none}
 .fog{--p:0;position:relative;width:min(76vw,46svh,400px);aspect-ratio:3/4;overflow:hidden;border:10px solid #fff;background:#fff;touch-action:none}
 .fog img{width:100%;height:100%;object-fit:cover;display:block;filter:blur(calc((1 - var(--p))*18px)) grayscale(calc(1 - var(--p))) brightness(calc(.6 + .4*var(--p)))}
 .fog svg{position:absolute;inset:0;width:100%;height:100%}
-.fog path{fill:none;stroke:#101c28;stroke-width:5;stroke-linecap:round;stroke-dasharray:1 1.2;stroke-dashoffset:calc(var(--p)*-1.1)}
+.fog path{fill:none;stroke:#2b0615;stroke-width:5;stroke-linecap:round;stroke-dasharray:1 1.2;stroke-dashoffset:calc(var(--p)*-1.1)}
 .hold{position:relative;overflow:hidden;min-height:58px;width:15rem;border-radius:999px;background:#fff;color:var(--ink);font-weight:700;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-.hold i{position:absolute;inset:0;background:var(--yolk);transform-origin:left;transform:scaleX(var(--p,0))}
+.hold i{position:absolute;inset:0;background:#ff9db7;transform-origin:left;transform:scaleX(var(--p,0))}
 .hold span{position:relative}
 .swap{min-height:58px}
 
 /* daisy */
 .flower{width:min(88vw,46svh,390px);overflow:visible}
 .petal{cursor:pointer;outline:none}
-.petal path{fill:#fff;stroke:#a9cbdb;stroke-width:2;transition:fill .2s}
+.petal path{fill:#fff;stroke:#f0aec2;stroke-width:2;transition:fill .2s}
 .petal:focus-visible path{stroke:var(--rani);stroke-width:6}
 .petal .p{transition:transform 1.5s cubic-bezier(.4,.1,.7,1),opacity 1.5s .2s}
 .petal.gone{pointer-events:none}
@@ -86,7 +87,7 @@ button{border:0;background:none}
 
 /* photo stack */
 .stack{position:relative;width:min(74vw,46svh,400px);aspect-ratio:3/4;margin:.6rem 0 .8rem;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-.print{position:absolute;inset:0;background:#fff;padding:9px;box-shadow:0 2px 9px #16293b55;transition:transform .45s cubic-bezier(.2,.8,.3,1);cursor:grab}
+.print{position:absolute;inset:0;background:#fff;padding:9px;box-shadow:0 2px 9px #470b2455;transition:transform .45s cubic-bezier(.2,.8,.3,1);cursor:grab}
 .print.drag{transition:none;cursor:grabbing}
 .print img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;background:#e6d9c8}
 .print img.whole{object-fit:contain}
@@ -99,7 +100,12 @@ button{border:0;background:none}
 .answer img{width:min(66vw,40svh,340px);aspect-ratio:3/4;object-fit:cover;object-position:50% 85%;border:9px solid #fff;transform:rotate(-2deg)}
 .shayari{max-width:24rem;font-size:clamp(1.02rem,4.7vw,1.3rem);line-height:1.65}
 #petals{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:30}
-#petals i{position:absolute;top:-40px;width:15px;height:32px;background:#fff;border-radius:50% 50% 46% 46%;box-shadow:inset 0 -6px 8px #a9cbdb;animation:fall var(--t) var(--d) linear both}
+#petals i{position:absolute;top:-40px;width:15px;height:32px;background:#fff;border-radius:50% 50% 46% 46%;box-shadow:inset 0 -6px 8px #f0aec2;animation:fall var(--t) var(--d) linear both}
 @keyframes fall{to{transform:translate(var(--x),112vh) rotate(var(--r))}}
+/* hearts drifting up behind everything */
+#hearts{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+#hearts svg{position:absolute;top:100%;left:var(--l);width:var(--s);fill:#ff7fa3;opacity:var(--o);animation:rise var(--t) var(--d) linear infinite}
+@keyframes rise{to{transform:translate(var(--x),calc(-100vh - 120%)) rotate(var(--r))}}
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:31}
 @media (max-height:740px){.fog{width:min(76vw,38svh)}.flower{width:min(88vw,38svh)}.stack{width:min(74vw,42svh)}.scene{gap:.8rem;padding-top:3.2rem}.promise{min-height:2.8em;font-size:1.3rem}}
-@media (prefers-reduced-motion:reduce){*,*::before{animation-duration:.01s!important;transition-duration:.01s!important;transition-delay:0s!important}#petals{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before{animation-duration:.01s!important;transition-duration:.01s!important;transition-delay:0s!important}#petals,#confetti{display:none}#hearts svg{animation:none;top:var(--l)}}
