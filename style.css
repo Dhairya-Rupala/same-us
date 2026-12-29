@@ -1,6 +1,7 @@
 @font-face{font-family:Rozha;src:url(fonts/rozha-one-latin-400-normal.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Kalam;src:url(fonts/kalam-latin-400-normal.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Kalam;font-weight:700;src:url(fonts/kalam-latin-700-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Kalam;src:url(fonts/kalam-devanagari-400-normal.woff2) format("woff2");font-display:swap;unicode-range:U+0900-097F,U+200C-200D,U+25CC}
 :root{--night:#1d3a55;--pool:#8cc3de;--day:#d5ebf4;--ink:#16293b;--petal:#fff;--yolk:#f3b52f;--rani:#b8185a;--leaf:#44733f;--bg:var(--night);--fg:#fff}
 /* The sky goes from night to morning as she moves through the card */
 body[data-scene="1"]{--bg:#2c5876}
@@ -96,6 +97,7 @@ button{border:0;background:none}
 .ask-daisy{width:7.5rem}
 .answer{animation:in .8s}
 .answer img{width:min(66vw,40svh,340px);aspect-ratio:3/4;object-fit:cover;object-position:50% 85%;border:9px solid #fff;transform:rotate(-2deg)}
+.shayari{max-width:24rem;font-size:clamp(1.02rem,4.7vw,1.3rem);line-height:1.65}
 #petals{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:30}
 #petals i{position:absolute;top:-40px;width:15px;height:32px;background:#fff;border-radius:50% 50% 46% 46%;box-shadow:inset 0 -6px 8px #a9cbdb;animation:fall var(--t) var(--d) linear both}
 @keyframes fall{to{transform:translate(var(--x),112vh) rotate(var(--r))}}

@@ -187,25 +187,21 @@ stack.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") next(1); 
 $("#nextPhoto").addEventListener("click", () => next(1));
 
 /* her answer */
-function answer(title, text, message, button) {
-  $("#ansTitle").textContent = title;
-  $("#ansText").textContent = text;
-  $("#send").textContent = button;
-  $("#send").href = "https://wa.me/?text=" + encodeURIComponent(message);
+function answer(hug) {
+  $("#ansImg").hidden = !hug;
+  $("#ansTitle").hidden = $("#ansText").hidden = hug;
+  $("#ansTitle").textContent = hug ? "" : "Take all the time you need";
+  $("#ansText").textContent = hug ? "" : "I won’t rush you. I’m not going anywhere.";
   $("#ask").hidden = true;
   $("#answer").hidden = false;
   $("#answer").focus();
 }
 $("#yes").addEventListener("click", () => {
-  $("#ansImg").hidden = false;
-  answer("I’m on my way", "Thank you. I love you, Hensi, and I’ll show you, not just say it.", "Come here, hug me 🌼", "Tell me on WhatsApp");
+  answer(true);
   $("#petals").innerHTML = Array.from({ length: 34 }, () => {
     const r = Math.random;
     return `<i style="left:${r() * 100}%;--t:${4 + r() * 4}s;--d:${r() * 2.5}s;--x:${r() * 160 - 80}px;--r:${r() * 900 - 450}deg"></i>`;
   }).join("");
 });
-$("#time").addEventListener("click", () => {
-  $("#ansImg").hidden = true;
-  answer("Take all the time you need", "I won’t rush you. I’m not going anywhere, and I’ll be here when you’re ready to talk.", "I read it. I need some time.", "Let me know on WhatsApp");
-});
+$("#time").addEventListener("click", () => answer(false));
 $("#change").addEventListener("click", () => { $("#answer").hidden = true; $("#ask").hidden = false; $("#petals").innerHTML = ""; });
